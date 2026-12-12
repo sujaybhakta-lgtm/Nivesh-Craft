@@ -1,0 +1,6 @@
+{
+  "name": "NiveshCraft — Mutual Fund SIP, SWP & STP Guide",
+  "description": "Interactive mutual fund education hub comparing SIP, SWP, and STP with live wealth calculators, donut charts, return benchmarks, and direct WhatsApp consultation booking.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
