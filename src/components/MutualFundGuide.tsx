@@ -20,10 +20,10 @@ export function MutualFundGuide() {
   const extraWealth = mfValue - fdValue;
 
   return (
-    <section id="mutual-funds" className="pt-4 pb-16 lg:pt-5 lg:pb-24 bg-[#F8FAFC]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
+    <section id="mutual-funds" className="py-4 lg:py-5 bg-[#F8FAFC]">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Highlighted Mutual Fund Definition Block */}
-        <div className="bg-emerald-50/75 border border-emerald-200/80 rounded-2xl p-6 sm:p-10 lg:p-12">
+        <div className="bg-emerald-50/75 border border-emerald-200/80 border-b-0 rounded-t-2xl p-6 sm:p-10 lg:p-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
             <div className="lg:col-span-5">
               <p className="text-xs font-medium text-emerald-800 mb-3">
@@ -56,7 +56,7 @@ export function MutualFundGuide() {
         </div>
 
         {/* Interactive Diagram: How a Mutual Fund Works */}
-        <div className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 lg:p-10">
+        <div className="bg-white border border-slate-200 rounded-b-2xl p-6 sm:p-8 lg:p-10">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
             <div>
               <p className="text-xs font-medium text-slate-500 mb-2">
@@ -75,37 +75,66 @@ export function MutualFundGuide() {
           <div className="grid grid-cols-1 md:grid-cols-4 gap-4 relative">
             {MUTUAL_FUND_FLOW_STEPS.map((item, idx) => {
               const isActive = activeStepIdx === idx;
+              const stageThemes = [
+                {
+                  card: isActive
+                    ? 'bg-emerald-900 text-white border-emerald-950 ring-2 ring-emerald-500 ring-offset-2'
+                    : 'bg-emerald-900 text-white border-emerald-800 hover:bg-emerald-950',
+                  stepText: 'text-emerald-200',
+                  subtitleText: 'text-emerald-100',
+                  arrowWrap: 'bg-amber-400 text-emerald-950 shadow-sm',
+                },
+                {
+                  card: isActive
+                    ? 'bg-sky-200/85 text-slate-950 border-sky-500 ring-2 ring-sky-500/60 ring-offset-2'
+                    : 'bg-sky-100/80 text-slate-950 border-sky-300 hover:bg-sky-100',
+                  stepText: 'text-sky-800',
+                  subtitleText: 'text-sky-950/80',
+                  arrowWrap: 'bg-sky-600 text-white shadow-sm',
+                },
+                {
+                  card: isActive
+                    ? 'bg-purple-200/85 text-slate-950 border-purple-500 ring-2 ring-purple-500/60 ring-offset-2'
+                    : 'bg-purple-100/80 text-slate-950 border-purple-300 hover:bg-purple-100',
+                  stepText: 'text-purple-800',
+                  subtitleText: 'text-purple-950/80',
+                  arrowWrap: 'bg-purple-600 text-white shadow-sm',
+                },
+                {
+                  card: isActive
+                    ? 'bg-orange-200/85 text-slate-950 border-orange-500 ring-2 ring-orange-500/60 ring-offset-2'
+                    : 'bg-orange-100/80 text-slate-950 border-orange-300 hover:bg-orange-100',
+                  stepText: 'text-orange-800',
+                  subtitleText: 'text-orange-950/80',
+                  arrowWrap: 'bg-orange-600 text-white shadow-sm',
+                },
+              ];
+              const theme = stageThemes[idx] ?? stageThemes[0];
+
               return (
                 <button
                   key={item.step}
                   type="button"
                   onClick={() => setActiveStepIdx(idx)}
-                  className={`text-left p-5 rounded-xl border transition-all duration-150 cursor-pointer relative focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800 ${
-                    isActive
-                      ? 'bg-emerald-900 text-white border-emerald-900'
-                      : 'bg-slate-50 text-slate-900 border-slate-200 hover:border-emerald-700/50 hover:bg-white'
-                  }`}
+                  className={`text-left p-5 rounded-xl border transition-all duration-150 cursor-pointer relative focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800 ${theme.card}`}
                 >
                   <div className="flex items-center justify-between mb-3">
-                    <span
-                      className={`font-mono text-xs font-semibold tabular-nums ${
-                        isActive ? 'text-emerald-200' : 'text-emerald-800'
-                      }`}
-                    >
+                    <span className={`font-mono text-xs font-bold tabular-nums ${theme.stepText}`}>
                       Step {item.step}
                     </span>
                     {idx < MUTUAL_FUND_FLOW_STEPS.length - 1 && (
-                      <ArrowRight
-                        className={`w-4 h-4 hidden md:block ${
-                          isActive ? 'text-emerald-300' : 'text-slate-400'
-                        }`}
-                      />
+                      <span
+                        className={`inline-flex items-center justify-center w-8 h-8 rounded-full shrink-0 ${theme.arrowWrap}`}
+                        aria-hidden="true"
+                      >
+                        <ArrowRight className="w-5 h-5" strokeWidth={2.75} />
+                      </span>
                     )}
                   </div>
                   <p className="font-display text-lg font-semibold leading-snug mb-1.5">
                     {item.title}
                   </p>
-                  <p className={`text-xs leading-relaxed ${isActive ? 'text-emerald-100' : 'text-slate-600'}`}>
+                  <p className={`text-xs leading-relaxed ${theme.subtitleText}`}>
                     {item.subtitle}
                   </p>
                 </button>
@@ -138,7 +167,7 @@ export function MutualFundGuide() {
         </div>
 
         {/* Why Mutual Funds Are Good For You — Asymmetric Bento Grid */}
-        <div className="space-y-6">
+        <div className="mt-14 space-y-6">
           <div className="max-w-2xl">
             <p className="text-xs font-medium text-emerald-800 mb-2">
               Investor Advantage · Long-Term Edge

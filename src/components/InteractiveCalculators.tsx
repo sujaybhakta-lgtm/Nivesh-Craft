@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   Area,
   AreaChart,
@@ -11,7 +11,7 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
-import { ArrowRight, MessageCircle } from 'lucide-react';
+import { ArrowRight, MessageCircle, RotateCcw } from 'lucide-react';
 import { PlanKey, formatINRCompact, formatINRFull } from '../data/wealthData';
 
 interface InteractiveCalculatorsProps {
@@ -49,6 +49,31 @@ export function InteractiveCalculators({
   const [stpEquityReturn, setStpEquityReturn] = useState(13.0);
   const [stpMonths, setStpMonths] = useState(24);
 
+  // Kinetic animation replay & scroll-into-view trigger
+  const chartsContainerRef = useRef<HTMLDivElement | null>(null);
+  const [animKey, setAnimKey] = useState(0);
+  const hasTriggeredScrollAnim = useRef(false);
+
+  useEffect(() => {
+    setAnimKey((prev) => prev + 1);
+  }, [activeTab]);
+
+  useEffect(() => {
+    const node = chartsContainerRef.current;
+    if (!node || typeof IntersectionObserver === 'undefined') return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting && !hasTriggeredScrollAnim.current) {
+          hasTriggeredScrollAnim.current = true;
+          setAnimKey((prev) => prev + 1);
+        }
+      },
+      { threshold: 0.25 }
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
+
   // SIP Calculations
   const sipResult = useMemo(() => {
     const monthlyRate = sipReturn / 12 / 100;
@@ -77,8 +102,8 @@ export function InteractiveCalculators({
       gainPercent: totalValue > 0 ? Math.round((estReturns / totalValue) * 100) : 0,
       series,
       donut: [
-        { name: 'Total Invested', value: totalInvested, color: '#CBD5E1' },
-        { name: 'Estimated Wealth Gained', value: estReturns, color: '#047857' },
+        { name: 'Total Invested', value: totalInvested, color: '#2563EB' },
+        { name: 'Estimated Wealth Gained', value: estReturns, color: '#10B981' },
       ] as DonutDatum[],
       summaryText: `SIP Plan: ${formatINRFull(sipMonthly)}/month for ${sipYears} years at ${sipReturn}% p.a. (Total Invested: ${formatINRCompact(totalInvested)}, Est. Corpus: ${formatINRCompact(totalValue)})`,
     };
@@ -127,8 +152,8 @@ export function InteractiveCalculators({
       annualWithdrawalRate,
       series,
       donut: [
-        { name: 'Total Cash Withdrawn', value: totalWithdrawn, color: '#D97706' },
-        { name: 'Remaining Active Corpus', value: Math.max(0, finalCorpus), color: '#0F172A' },
+        { name: 'Total Cash Withdrawn', value: totalWithdrawn, color: '#E11D48' },
+        { name: 'Remaining Active Corpus', value: Math.max(0, finalCorpus), color: '#10B981' },
       ] as DonutDatum[],
       summaryText: `SWP Plan: ${formatINRCompact(swpCorpus)} corpus drawing ${formatINRFull(swpMonthlyWithdraw)}/month for ${swpYears} years at ${swpReturn}% p.a. (Total Withdrawn: ${formatINRCompact(totalWithdrawn)}, Remaining Corpus: ${formatINRCompact(finalCorpus)})`,
     };
@@ -182,9 +207,9 @@ export function InteractiveCalculators({
       equityGain,
       series,
       donut: [
-        { name: 'Original Lump Sum', value: stpLumpSum, color: '#CBD5E1' },
-        { name: 'Source Debt Interest', value: debtGain, color: '#2563EB' },
-        { name: 'Target Equity Gains', value: equityGain, color: '#047857' },
+        { name: 'Original Lump Sum', value: stpLumpSum, color: '#2563EB' },
+        { name: 'Source Debt Interest', value: debtGain, color: '#E11D48' },
+        { name: 'Target Equity Gains', value: equityGain, color: '#10B981' },
       ] as DonutDatum[],
       summaryText: `STP Plan: ${formatINRCompact(stpLumpSum)} lump sum transferring ${formatINRFull(stpMonthlyTransfer)}/month over ${stpMonths} months (${stpDebtReturn}% Debt -> ${stpEquityReturn}% Equity; Est. Combined Value: ${formatINRCompact(totalFinalValue)})`,
     };
@@ -215,8 +240,8 @@ export function InteractiveCalculators({
       : stpResult.summaryText;
 
   return (
-    <section id="calculators" className="py-16 lg:py-24 bg-[#F8FAFC]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+    <section id="calculators" className="py-5 lg:py-6 bg-[#F8FAFC]">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-5">
         {/* Header & Segmented Tabs */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div className="max-w-2xl">
@@ -234,7 +259,7 @@ export function InteractiveCalculators({
           <div
             role="tablist"
             aria-label="Calculator type"
-            className="inline-flex items-center gap-1 p-1.5 bg-slate-200/80 rounded-xl self-start"
+            className="inline-flex max-w-full overflow-x-auto items-center gap-1 p-1.5 bg-slate-200/80 rounded-xl self-start"
           >
             {(
               [
@@ -249,7 +274,7 @@ export function InteractiveCalculators({
                 aria-selected={activeTab === tab.key}
                 type="button"
                 onClick={() => onTabChange(tab.key)}
-                className={`px-4 py-2.5 text-xs sm:text-sm font-semibold rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                className={`px-3 sm:px-4 py-2.5 text-xs sm:text-sm font-semibold rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   activeTab === tab.key
                     ? 'bg-white text-slate-950 shadow-sm'
                     : 'text-slate-600 hover:text-slate-950'
@@ -720,27 +745,84 @@ export function InteractiveCalculators({
                 )}
               </div>
 
-              {/* Dual Chart Row: Interactive Donut Chart + Growth Area Chart */}
-              <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center pt-2">
-                {/* Interactive Donut Chart */}
+              {/* Dual Chart Row: Kinetic Multicolor Donut Chart + Growing Area Chart */}
+              <div
+                ref={chartsContainerRef}
+                className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center pt-2"
+              >
+                {/* Kinetic Multicolor Donut Chart */}
                 <div className="md:col-span-5 flex flex-col items-center">
-                  <div className="relative w-full h-56">
+                  <div className="relative w-full h-56 kinetic-donut-wrap">
+                    {/* Subtle dual-color rotating kinetic orbital ring */}
+                    <svg
+                      viewBox="0 0 220 220"
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 w-full h-full kinetic-orbit-ring opacity-65"
+                    >
+                      <defs>
+                        <linearGradient id="kineticOrbitGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                          <stop
+                            offset="0%"
+                            stopColor={activeTab === 'SWP' ? '#E11D48' : '#2563EB'}
+                          />
+                          <stop offset="100%" stopColor="#10B981" />
+                        </linearGradient>
+                      </defs>
+                      <circle
+                        cx="110"
+                        cy="110"
+                        r="102"
+                        fill="none"
+                        stroke="url(#kineticOrbitGrad)"
+                        strokeWidth="2"
+                        strokeDasharray="10 8"
+                      />
+                    </svg>
+
                     <ResponsiveContainer width="100%" height="100%">
-                      <PieChart>
+                      <PieChart key={`donut-${activeTab}-${animKey}`}>
+                        <defs>
+                          <linearGradient id="donutBlueGrad" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stopColor="#3B82F6" />
+                            <stop offset="100%" stopColor="#1D4ED8" />
+                          </linearGradient>
+                          <linearGradient id="donutGreenGrad" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stopColor="#34D399" />
+                            <stop offset="100%" stopColor="#047857" />
+                          </linearGradient>
+                          <linearGradient id="donutRedGrad" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stopColor="#FB7185" />
+                            <stop offset="100%" stopColor="#BE123C" />
+                          </linearGradient>
+                        </defs>
                         <Pie
                           data={activeDonut}
                           dataKey="value"
                           nameKey="name"
                           cx="50%"
                           cy="50%"
-                          innerRadius={62}
+                          startAngle={90}
+                          endAngle={-270}
+                          innerRadius={60}
                           outerRadius={90}
-                          paddingAngle={3}
-                          stroke="none"
+                          paddingAngle={4}
+                          cornerRadius={6}
+                          stroke="#ffffff"
+                          strokeWidth={2}
+                          isAnimationActive={true}
+                          animationBegin={80}
+                          animationDuration={1350}
+                          animationEasing="ease-out"
                         >
-                          {activeDonut.map((entry) => (
-                            <Cell key={entry.name} fill={entry.color} />
-                          ))}
+                          {activeDonut.map((entry) => {
+                            const gradFill =
+                              entry.color === '#2563EB'
+                                ? 'url(#donutBlueGrad)'
+                                : entry.color === '#E11D48'
+                                ? 'url(#donutRedGrad)'
+                                : 'url(#donutGreenGrad)';
+                            return <Cell key={entry.name} fill={gradFill} />;
+                          })}
                         </Pie>
                         <Tooltip
                           formatter={(value) => formatINRFull(Number(value ?? 0))}
@@ -762,7 +844,7 @@ export function InteractiveCalculators({
                     </div>
                   </div>
 
-                  {/* Clean Legend */}
+                  {/* Clean Two-Color Legend */}
                   <div className="w-full space-y-2 mt-2">
                     {activeDonut.map((slice) => (
                       <div
@@ -771,10 +853,10 @@ export function InteractiveCalculators({
                       >
                         <div className="flex items-center gap-2 min-w-0">
                           <span
-                            className="w-2.5 h-2.5 rounded-xs shrink-0"
+                            className="w-3 h-3 rounded-xs shrink-0"
                             style={{ backgroundColor: slice.color }}
                           />
-                          <span className="text-slate-600 truncate">{slice.name}</span>
+                          <span className="text-slate-700 font-medium truncate">{slice.name}</span>
                         </div>
                         <span className="font-mono font-semibold text-slate-900 tabular-nums shrink-0">
                           {formatINRCompact(slice.value)}
@@ -784,17 +866,54 @@ export function InteractiveCalculators({
                   </div>
                 </div>
 
-                {/* Growth / Corpus Trajectory Area Chart */}
+                {/* Kinetic Growing Area Trajectory Chart */}
                 <div className="md:col-span-7">
-                  <p className="text-xs font-semibold text-slate-700 mb-3">
-                    {activeTab === 'SIP' && 'Compounding Growth Curve (Invested vs Total Value)'}
-                    {activeTab === 'SWP' && 'Corpus Balance vs Cumulative Cash Withdrawn'}
-                    {activeTab === 'STP' && 'Transition from Debt Fund into Equity Wealth'}
-                  </p>
-                  <div className="w-full h-60">
+                  <div className="flex items-center justify-between gap-2 mb-3">
+                    <p className="text-xs font-semibold text-slate-700">
+                      {activeTab === 'SIP' && 'Compounding Growth Curve (Blue Invested vs Green Wealth)'}
+                      {activeTab === 'SWP' && 'Corpus vs Cash Flow (Green Balance vs Red Withdrawn)'}
+                      {activeTab === 'STP' && 'Transition Curve (Blue Debt vs Green Equity)'}
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => setAnimKey((prev) => prev + 1)}
+                      className="inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-semibold text-emerald-800 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                    >
+                      <RotateCcw className="w-3 h-3" />
+                      <span>Replay Growth</span>
+                    </button>
+                  </div>
+
+                  <div className="relative w-full h-60 kinetic-area-wrap overflow-hidden rounded-xl">
+                    {/* Subtle kinetic rising light sheen gliding across the growth curve */}
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-y-0 left-0 w-1/3 z-10 kinetic-area-sweep"
+                      style={{
+                        background:
+                          activeTab === 'SWP'
+                            ? 'linear-gradient(90deg, transparent 0%, rgba(16, 185, 129, 0.14) 45%, rgba(225, 29, 72, 0.12) 60%, transparent 100%)'
+                            : 'linear-gradient(90deg, transparent 0%, rgba(37, 99, 235, 0.13) 40%, rgba(16, 185, 129, 0.16) 60%, transparent 100%)',
+                      }}
+                    />
+
                     <ResponsiveContainer width="100%" height="100%">
                       {activeTab === 'SIP' ? (
-                        <AreaChart data={sipResult.series} margin={{ top: 6, right: 8, left: 0, bottom: 0 }}>
+                        <AreaChart
+                          key={`area-sip-${animKey}`}
+                          data={sipResult.series}
+                          margin={{ top: 8, right: 10, left: 0, bottom: 0 }}
+                        >
+                          <defs>
+                            <linearGradient id="sipGreenFill" x1="0" y1="0" x2="0" y2="1">
+                              <stop offset="5%" stopColor="#10B981" stopOpacity={0.45} />
+                              <stop offset="95%" stopColor="#10B981" stopOpacity={0.04} />
+                            </linearGradient>
+                            <linearGradient id="sipBlueFill" x1="0" y1="0" x2="0" y2="1">
+                              <stop offset="5%" stopColor="#2563EB" stopOpacity={0.38} />
+                              <stop offset="95%" stopColor="#2563EB" stopOpacity={0.05} />
+                            </linearGradient>
+                          </defs>
                           <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" vertical={false} />
                           <XAxis dataKey="label" tick={{ fontSize: 11, fill: '#64748b' }} />
                           <YAxis
@@ -810,23 +929,44 @@ export function InteractiveCalculators({
                             type="monotone"
                             dataKey="totalValue"
                             name="Total Wealth"
-                            stroke="#047857"
-                            strokeWidth={2}
-                            fill="#047857"
-                            fillOpacity={0.14}
+                            stroke="#059669"
+                            strokeWidth={3}
+                            fill="url(#sipGreenFill)"
+                            activeDot={{ r: 6, fill: '#10B981', stroke: '#ffffff', strokeWidth: 2 }}
+                            isAnimationActive={true}
+                            animationDuration={1500}
+                            animationEasing="ease-out"
                           />
                           <Area
                             type="monotone"
                             dataKey="invested"
                             name="Amount Invested"
-                            stroke="#64748b"
-                            strokeWidth={2}
-                            fill="#cbd5e1"
-                            fillOpacity={0.25}
+                            stroke="#2563EB"
+                            strokeWidth={3}
+                            fill="url(#sipBlueFill)"
+                            activeDot={{ r: 6, fill: '#2563EB', stroke: '#ffffff', strokeWidth: 2 }}
+                            isAnimationActive={true}
+                            animationBegin={180}
+                            animationDuration={1300}
+                            animationEasing="ease-out"
                           />
                         </AreaChart>
                       ) : activeTab === 'SWP' ? (
-                        <AreaChart data={swpResult.series} margin={{ top: 6, right: 8, left: 0, bottom: 0 }}>
+                        <AreaChart
+                          key={`area-swp-${animKey}`}
+                          data={swpResult.series}
+                          margin={{ top: 8, right: 10, left: 0, bottom: 0 }}
+                        >
+                          <defs>
+                            <linearGradient id="swpGreenFill" x1="0" y1="0" x2="0" y2="1">
+                              <stop offset="5%" stopColor="#10B981" stopOpacity={0.42} />
+                              <stop offset="95%" stopColor="#10B981" stopOpacity={0.04} />
+                            </linearGradient>
+                            <linearGradient id="swpRedFill" x1="0" y1="0" x2="0" y2="1">
+                              <stop offset="5%" stopColor="#E11D48" stopOpacity={0.38} />
+                              <stop offset="95%" stopColor="#E11D48" stopOpacity={0.05} />
+                            </linearGradient>
+                          </defs>
                           <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" vertical={false} />
                           <XAxis dataKey="label" tick={{ fontSize: 11, fill: '#64748b' }} />
                           <YAxis
@@ -842,23 +982,44 @@ export function InteractiveCalculators({
                             type="monotone"
                             dataKey="corpusLeft"
                             name="Remaining Corpus"
-                            stroke="#0F172A"
-                            strokeWidth={2}
-                            fill="#0F172A"
-                            fillOpacity={0.1}
+                            stroke="#059669"
+                            strokeWidth={3}
+                            fill="url(#swpGreenFill)"
+                            activeDot={{ r: 6, fill: '#10B981', stroke: '#ffffff', strokeWidth: 2 }}
+                            isAnimationActive={true}
+                            animationDuration={1500}
+                            animationEasing="ease-out"
                           />
                           <Area
                             type="monotone"
                             dataKey="cumulativeWithdrawn"
                             name="Cumulative Withdrawn"
-                            stroke="#D97706"
-                            strokeWidth={2}
-                            fill="#D97706"
-                            fillOpacity={0.18}
+                            stroke="#E11D48"
+                            strokeWidth={3}
+                            fill="url(#swpRedFill)"
+                            activeDot={{ r: 6, fill: '#E11D48', stroke: '#ffffff', strokeWidth: 2 }}
+                            isAnimationActive={true}
+                            animationBegin={180}
+                            animationDuration={1300}
+                            animationEasing="ease-out"
                           />
                         </AreaChart>
                       ) : (
-                        <AreaChart data={stpResult.series} margin={{ top: 6, right: 8, left: 0, bottom: 0 }}>
+                        <AreaChart
+                          key={`area-stp-${animKey}`}
+                          data={stpResult.series}
+                          margin={{ top: 8, right: 10, left: 0, bottom: 0 }}
+                        >
+                          <defs>
+                            <linearGradient id="stpGreenFill" x1="0" y1="0" x2="0" y2="1">
+                              <stop offset="5%" stopColor="#10B981" stopOpacity={0.44} />
+                              <stop offset="95%" stopColor="#10B981" stopOpacity={0.04} />
+                            </linearGradient>
+                            <linearGradient id="stpBlueFill" x1="0" y1="0" x2="0" y2="1">
+                              <stop offset="5%" stopColor="#2563EB" stopOpacity={0.38} />
+                              <stop offset="95%" stopColor="#2563EB" stopOpacity={0.05} />
+                            </linearGradient>
+                          </defs>
                           <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" vertical={false} />
                           <XAxis dataKey="label" tick={{ fontSize: 11, fill: '#64748b' }} />
                           <YAxis
@@ -874,19 +1035,26 @@ export function InteractiveCalculators({
                             type="monotone"
                             dataKey="equityFund"
                             name="Target Equity Fund"
-                            stroke="#047857"
-                            strokeWidth={2}
-                            fill="#047857"
-                            fillOpacity={0.16}
+                            stroke="#059669"
+                            strokeWidth={3}
+                            fill="url(#stpGreenFill)"
+                            activeDot={{ r: 6, fill: '#10B981', stroke: '#ffffff', strokeWidth: 2 }}
+                            isAnimationActive={true}
+                            animationDuration={1500}
+                            animationEasing="ease-out"
                           />
                           <Area
                             type="monotone"
                             dataKey="debtFund"
                             name="Source Debt Fund"
                             stroke="#2563EB"
-                            strokeWidth={2}
-                            fill="#2563EB"
-                            fillOpacity={0.14}
+                            strokeWidth={3}
+                            fill="url(#stpBlueFill)"
+                            activeDot={{ r: 6, fill: '#2563EB', stroke: '#ffffff', strokeWidth: 2 }}
+                            isAnimationActive={true}
+                            animationBegin={180}
+                            animationDuration={1300}
+                            animationEasing="ease-out"
                           />
                         </AreaChart>
                       )}

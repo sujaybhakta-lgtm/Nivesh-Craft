@@ -77,36 +77,36 @@ export function HeroSection({ onConnectClick, onExploreCalculators }: HeroSectio
 
   return (
     <section id="top" className="bg-white border-b border-slate-200">
-      <div className="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-4 lg:pt-12 lg:pb-6">
-        {/* Two-column hero split aligned to preserve full uncropped 16:9 artwork */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-          <div className="lg:col-span-5 flex flex-col justify-between py-2">
-            <div>
-              <p className="text-xs font-medium tracking-wide text-emerald-800 mb-4">
-                Mutual Fund Investor Guide · SIP · SWP · STP
-              </p>
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-6 pt-8 pb-4 lg:pt-10 lg:pb-6">
+        <p className="text-xs font-medium tracking-wide text-emerald-800 mb-3">
+          Mutual Fund Investor Guide · SIP · SWP · STP
+        </p>
 
+        {/* Two-column hero split: top of artwork aligned horizontally with top of Master SIP headline */}
+        <div className="grid grid-cols-1 lg:grid-cols-[minmax(360px,4.35fr)_7.65fr] gap-8 lg:gap-8 items-start">
+          <div className="flex flex-col justify-between">
+            <div>
               <h1
-                className="font-display font-semibold tracking-tight text-slate-950 leading-[1.1] mb-6"
+                className="font-display font-semibold tracking-tight text-slate-950 leading-[1.08] mb-5"
                 style={{
-                  fontSize: 'clamp(2.25rem, 3.6vw, 3.35rem)',
+                  fontSize: 'clamp(2.2rem, 3.3vw, 3.15rem)',
                   textWrap: 'balance',
                 }}
               >
                 Master SIP, SWP &amp; STP to Build Lasting Wealth
               </h1>
 
-              <p className="text-base sm:text-lg text-slate-600 leading-relaxed max-w-xl mb-8">
+              <p className="text-base text-slate-600 leading-relaxed max-w-lg mb-7">
                 Understand how mutual funds multiply everyday savings, compare systematic investing,
                 monthly withdrawals, and smart lump-sum transfers with live donut charts—then meet
                 an advisor face-to-face to craft your personal roadmap.
               </p>
 
-              <div className="flex flex-wrap items-center gap-4">
+              <div className="flex flex-wrap items-center gap-3">
                 <button
                   type="button"
                   onClick={onConnectClick}
-                  className="inline-flex items-center gap-2.5 px-6 py-3.5 text-sm font-semibold text-white bg-emerald-800 hover:bg-emerald-900 rounded-lg transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800"
+                  className="floating-whatsapp-cta inline-flex items-center gap-2 min-h-[48px] px-5 py-3 text-sm font-semibold text-white bg-emerald-600 hover:bg-emerald-700 active:scale-95 rounded-full transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600"
                 >
                   <MessageCircle className="w-4 h-4 shrink-0" />
                   <span>Connect on WhatsApp</span>
@@ -116,15 +116,16 @@ export function HeroSection({ onConnectClick, onExploreCalculators }: HeroSectio
                 <button
                   type="button"
                   onClick={onExploreCalculators}
-                  className="inline-flex items-center gap-2 px-5 py-3.5 text-sm font-semibold text-slate-800 bg-slate-100 hover:bg-slate-200/80 rounded-lg transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-800"
+                  className="inline-flex items-center gap-2 px-5 py-3.5 text-sm font-semibold text-white bg-emerald-800 hover:bg-emerald-900 rounded-lg transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800"
                 >
-                  <Calculator className="w-4 h-4 shrink-0 text-emerald-800" />
+                  <Calculator className="w-4 h-4 shrink-0 text-emerald-200" />
                   <span>Run Interactive Calculators</span>
+                  <ArrowRight className="w-4 h-4 shrink-0" />
                 </button>
               </div>
             </div>
 
-            <div className="mt-10 pt-6 border-t border-slate-200 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-slate-500">
+            <div className="mt-8 pt-5 border-t border-slate-200 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-slate-500">
               <span>SEBI-Regulated Mutual Fund Frameworks</span>
               <span aria-hidden="true">·</span>
               <span>Interactive SIP, SWP &amp; STP Simulators</span>
@@ -133,9 +134,9 @@ export function HeroSection({ onConnectClick, onExploreCalculators }: HeroSectio
             </div>
           </div>
 
-          <div className="lg:col-span-7">
+          <div className="w-full lg:mt-[3px]">
             <div className="w-full rounded-2xl overflow-hidden border border-slate-200 bg-white shadow-sm">
-              {/* Uncropped 16:9 animated chronological stage */}
+              {/* Larger uncropped 16:9 animated chronological stage */}
               <div className="relative w-full aspect-video overflow-hidden bg-slate-100">
                 {!imgError ? (
                   <>

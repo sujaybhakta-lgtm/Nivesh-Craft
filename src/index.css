@@ -8,9 +8,12 @@
 }
 
 @layer base {
-  html {
+  html,
+  body {
     font-family: var(--font-sans);
     scroll-behavior: smooth;
+    overflow-x: clip;
+    max-width: 100%;
   }
 
   h1, h2, h3, .font-display {
@@ -85,6 +88,100 @@
 .hero-sparkle-dot {
   animation: hero-sparkle-float 3.2s ease-in-out infinite;
   will-change: transform, opacity;
+}
+
+@keyframes connect-glow-pulse {
+  0%, 100% {
+    box-shadow: 0 10px 25px -5px rgba(4, 120, 87, 0.45), 0 0 0 2px rgba(255, 255, 255, 0.94);
+  }
+  50% {
+    box-shadow: 0 14px 34px -3px rgba(16, 185, 129, 0.62), 0 0 0 3px rgba(255, 255, 255, 1);
+  }
+}
+
+.floating-whatsapp-cta {
+  position: fixed;
+  right: 16px;
+  bottom: 20px;
+  bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+  z-index: 99999;
+  animation: connect-glow-pulse 2.8s ease-in-out infinite;
+}
+
+@media (min-width: 640px) {
+  .floating-whatsapp-cta {
+    right: 24px;
+    bottom: 24px;
+  }
+}
+
+@keyframes kinetic-donut-breathe {
+  0%, 100% {
+    transform: scale(0.97);
+    filter: drop-shadow(0 4px 10px rgba(37, 99, 235, 0.16));
+  }
+  50% {
+    transform: scale(1.045);
+    filter: drop-shadow(0 8px 18px rgba(16, 185, 129, 0.28));
+  }
+}
+
+@keyframes kinetic-orbit-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes kinetic-chart-wave {
+  0% {
+    transform: translateX(-110%);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.7;
+  }
+  80% {
+    opacity: 0.55;
+  }
+  100% {
+    transform: translateX(130%);
+    opacity: 0;
+  }
+}
+
+@keyframes kinetic-node-pulse {
+  0%, 100% {
+    transform: scale(0.9);
+    opacity: 0.75;
+  }
+  50% {
+    transform: scale(1.35);
+    opacity: 1;
+  }
+}
+
+.kinetic-donut-wrap svg.recharts-surface {
+  animation: kinetic-donut-breathe 3.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  transform-origin: center center;
+  will-change: transform, filter;
+}
+
+.kinetic-orbit-ring {
+  animation: kinetic-orbit-spin 16s linear infinite;
+  transform-origin: center center;
+  will-change: transform;
+}
+
+.kinetic-area-sweep {
+  animation: kinetic-chart-wave 3.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  will-change: transform, opacity;
+}
+
+.kinetic-area-wrap svg.recharts-surface path.recharts-area-curve {
+  filter: drop-shadow(0 3px 6px rgba(16, 185, 129, 0.25));
 }
 
 /* Custom accessible range slider styling for wealth calculators */

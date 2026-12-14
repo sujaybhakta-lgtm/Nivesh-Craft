@@ -27,10 +27,10 @@ export function ReturnsAndPortfolios() {
     MODEL_PORTFOLIOS.find((p) => p.id === activePortfolioId) ?? MODEL_PORTFOLIOS[0];
 
   return (
-    <section id="returns" className="py-16 lg:py-24 bg-white border-y border-slate-200">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+    <section id="returns" className="py-5 lg:py-6 bg-white border-y border-slate-200">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
         {/* Part 1: Historical Return Percentages Across Asset Categories */}
-        <div className="space-y-8">
+        <div className="space-y-4">
           <div className="max-w-3xl">
             <p className="text-xs font-medium text-emerald-800 mb-2">
               Historical Category Benchmarks · Annualized Return %
@@ -181,13 +181,13 @@ export function ReturnsAndPortfolios() {
               </h3>
             </div>
 
-            <div className="inline-flex items-center gap-1 p-1 bg-slate-200/80 rounded-xl self-start">
+            <div className="inline-flex max-w-full overflow-x-auto items-center gap-1 p-1 bg-slate-200/80 rounded-xl self-start">
               {MODEL_PORTFOLIOS.map((portfolio, idx) => (
                 <button
                   key={portfolio.id}
                   type="button"
                   onClick={() => setActivePortfolioId(portfolio.id)}
-                  className={`px-4 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                  className={`px-3 sm:px-4 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                     activePortfolioId === portfolio.id
                       ? 'bg-white text-slate-950 shadow-sm'
                       : 'text-slate-600 hover:text-slate-950'

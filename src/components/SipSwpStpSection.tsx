@@ -13,8 +13,8 @@ export function SipSwpStpSection({ onSimulatePlan }: SipSwpStpSectionProps) {
   const activePlan = PLAN_DEFINITIONS.find((p) => p.key === selectedFlow) ?? PLAN_DEFINITIONS[0];
 
   return (
-    <section id="sip-swp-stp" className="py-16 lg:py-24 bg-white border-y border-slate-200">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+    <section id="sip-swp-stp" className="py-5 lg:py-6 bg-white border-y border-slate-200">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-5 lg:space-y-6">
         {/* Section Heading */}
         <div className="max-w-3xl">
           <p className="text-xs font-medium text-emerald-800 mb-3">
@@ -121,7 +121,7 @@ export function SipSwpStpSection({ onSimulatePlan }: SipSwpStpSectionProps) {
         </div>
 
         {/* Highlighted Editorial Breakdown — Strictly Ordered: 01. SIP -> 02. SWP -> 03. STP */}
-        <div className="space-y-8">
+        <div className="space-y-3">
           {PLAN_DEFINITIONS.map((plan) => (
             <article
               key={plan.key}

@@ -155,7 +155,7 @@ export function WhatsAppConnectSection({
   };
 
   return (
-    <section id="whatsapp-connect" className="py-16 lg:py-24 bg-[#F8FAFC]">
+    <section id="whatsapp-connect" className="py-5 lg:py-7 bg-[#F8FAFC]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden">
           <div className="grid grid-cols-1 lg:grid-cols-12">
@@ -487,11 +487,11 @@ export function WhatsAppConnectSection({
                       href={whatsappHref}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex-1 inline-flex items-center justify-center gap-2.5 px-6 py-4 text-sm sm:text-base font-semibold text-white bg-emerald-600 hover:bg-emerald-700 rounded-xl transition-colors whitespace-nowrap"
+                      className="w-full sm:flex-1 max-w-full min-w-0 inline-flex items-center justify-center gap-1.5 sm:gap-2.5 px-3.5 sm:px-6 py-3.5 sm:py-4 text-[12.5px] sm:text-base font-semibold text-white bg-emerald-600 hover:bg-emerald-700 rounded-xl transition-colors whitespace-nowrap"
                     >
-                      <MessageCircle className="w-5 h-5 shrink-0" />
-                      <span>Open WhatsApp &amp; Send Message</span>
-                      <ExternalLink className="w-4 h-4 shrink-0" />
+                      <MessageCircle className="w-4 h-4 sm:w-5 sm:h-5 shrink-0" />
+                      <span className="truncate">Open WhatsApp &amp; Send Message</span>
+                      <ExternalLink className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
                     </a>
 
                     <button
