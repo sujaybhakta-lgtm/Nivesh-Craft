@@ -43,6 +43,50 @@
   will-change: transform, filter;
 }
 
+@keyframes hero-shimmer-rise {
+  0% {
+    transform: translate(-35%, 35%) rotate(-28deg);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.42;
+  }
+  70% {
+    opacity: 0.3;
+  }
+  100% {
+    transform: translate(65%, -55%) rotate(-28deg);
+    opacity: 0;
+  }
+}
+
+@keyframes hero-sparkle-float {
+  0% {
+    transform: translateY(10px) scale(0.75);
+    opacity: 0;
+  }
+  35% {
+    opacity: 0.85;
+  }
+  80% {
+    opacity: 0.65;
+  }
+  100% {
+    transform: translateY(-22px) scale(1.15);
+    opacity: 0;
+  }
+}
+
+.hero-shimmer-beam {
+  animation: hero-shimmer-rise 3.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  will-change: transform, opacity;
+}
+
+.hero-sparkle-dot {
+  animation: hero-sparkle-float 3.2s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
 /* Custom accessible range slider styling for wealth calculators */
 input[type="range"].wealth-slider {
   -webkit-appearance: none;
