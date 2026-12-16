@@ -11,21 +11,25 @@ const HERO_BENCHMARKS = [
     label: 'Equity SIP (10-Yr Avg)',
     value: '12% – 15%',
     detail: 'Compounded annual growth across diversified Indian equity funds',
+    valueColorClass: 'bg-gradient-to-r from-emerald-800 via-emerald-600 to-emerald-500 bg-clip-text text-transparent',
   },
   {
     label: 'Hybrid SWP Core',
     value: '8% – 11%',
     detail: 'Balanced growth supporting 6%–7.5% steady monthly withdrawals',
+    valueColorClass: 'bg-gradient-to-r from-amber-700 via-amber-600 to-amber-500 bg-clip-text text-transparent',
   },
   {
     label: 'Debt STP Source',
     value: '6.5% – 7.5%',
     detail: 'Accrual yield earned while lump sum transitions into equity',
+    valueColorClass: 'bg-gradient-to-r from-blue-800 via-blue-700 to-sky-600 bg-clip-text text-transparent',
   },
   {
     label: 'Entry Discipline',
     value: '₹500 / mo',
     detail: 'Accessible starting point with full liquidity & SEBI oversight',
+    valueColorClass: 'bg-gradient-to-r from-emerald-800 via-emerald-600 to-amber-600 bg-clip-text text-transparent',
   },
 ];
 
@@ -258,8 +262,12 @@ export function HeroSection({ onConnectClick, onExploreCalculators }: HeroSectio
         <div className="mt-10 pt-8 border-t border-slate-200 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
           {HERO_BENCHMARKS.map((item) => (
             <div key={item.label} className="space-y-1.5">
-              <p className="text-xs font-medium text-slate-500">{item.label}</p>
-              <p className="font-mono text-2xl sm:text-3xl font-semibold tracking-tight text-slate-950 tabular-nums">
+              <p className="text-lg font-bold tracking-tight text-emerald-950 leading-snug">
+                {item.label}
+              </p>
+              <p
+                className={`font-mono text-2xl sm:text-3xl font-bold tracking-tight tabular-nums ${item.valueColorClass}`}
+              >
                 {item.value}
               </p>
               <p className="text-xs text-slate-600 leading-relaxed">{item.detail}</p>

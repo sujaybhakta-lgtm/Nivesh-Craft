@@ -30,19 +30,43 @@ export function MutualFundGuide() {
                 Foundation · Core Definition
               </p>
               <h2
-                className="font-display text-3xl sm:text-4xl font-semibold tracking-tight text-slate-950 leading-tight"
+                className="font-display text-3xl sm:text-4xl font-bold tracking-tight leading-tight text-emerald-950"
                 style={{ textWrap: 'balance' }}
               >
-                What Is a Mutual Fund Investment?
+                <span className="text-emerald-950">What Is a </span>
+                <span className="bg-gradient-to-r from-emerald-700 via-emerald-600 to-amber-600 bg-clip-text text-transparent">
+                  Mutual Fund
+                </span>
+                <span className="text-amber-700"> Investment?</span>
               </h2>
             </div>
 
             <div className="lg:col-span-7 space-y-5">
-              <p className="text-base sm:text-lg text-slate-800 leading-relaxed font-medium">
-                A <span className="text-emerald-900 underline decoration-emerald-500/60 decoration-2 underline-offset-4">Mutual Fund</span> is a professionally managed investment trust regulated by SEBI that pools money from thousands of individual investors and invests it across a diversified basket of stocks, corporate bonds, government securities, and money-market instruments.
+              <p className="text-base sm:text-lg leading-relaxed font-bold tracking-[-0.01em] text-emerald-950">
+                A{' '}
+                <span className="bg-gradient-to-r from-emerald-700 via-emerald-600 to-amber-600 bg-clip-text text-transparent underline decoration-amber-500/75 decoration-2 underline-offset-4">
+                  Mutual Fund
+                </span>{' '}
+                is a professionally managed investment trust{' '}
+                <span className="text-emerald-700">regulated by SEBI</span> that pools money from
+                thousands of individual investors and invests it across a{' '}
+                <span className="text-amber-700">
+                  diversified basket of stocks, corporate bonds, government securities, and
+                  money-market instruments
+                </span>
+                .
               </p>
-              <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-                Instead of spending hours picking individual stocks or leaving hard-earned money idle in low-yield savings accounts, you own proportional <strong>units</strong> of a broad portfolio. Every rupee works simultaneously across India’s leading businesses, priced transparently every day through its <strong>Net Asset Value (NAV)</strong>.
+              <p className="text-sm sm:text-base leading-relaxed font-bold tracking-[-0.005em] text-emerald-900">
+                Instead of spending hours picking individual stocks or leaving hard-earned money
+                idle in low-yield savings accounts, you own{' '}
+                <span className="text-emerald-700">proportional units</span> of a broad portfolio.
+                Every rupee works simultaneously across{' '}
+                <span className="text-amber-700">India’s leading businesses</span>, priced
+                transparently every day through its{' '}
+                <span className="bg-gradient-to-r from-emerald-700 via-emerald-600 to-amber-600 bg-clip-text text-transparent">
+                  Net Asset Value (NAV)
+                </span>
+                .
               </p>
               <div className="pt-2 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-medium text-emerald-900">
                 <span>Regulated by SEBI</span>
@@ -56,8 +80,8 @@ export function MutualFundGuide() {
         </div>
 
         {/* Interactive Diagram: How a Mutual Fund Works */}
-        <div className="bg-white border border-slate-200 rounded-b-2xl p-6 sm:p-8 lg:p-10">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+        <div className="bg-white border border-slate-200 rounded-b-2xl px-6 py-5 sm:px-8 sm:py-6 lg:px-10 lg:py-7">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-5">
             <div>
               <p className="text-xs font-medium text-slate-500 mb-2">
                 Interactive Flow Diagram · Click Any Stage
@@ -142,7 +166,7 @@ export function MutualFundGuide() {
             })}
           </div>
 
-          <div className="mt-6 pt-6 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="mt-5 pt-4 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="space-y-1">
               <p className="text-xs font-semibold text-emerald-800">
                 Stage {MUTUAL_FUND_FLOW_STEPS[activeStepIdx].step} Insight —{' '}
@@ -167,7 +191,7 @@ export function MutualFundGuide() {
         </div>
 
         {/* Why Mutual Funds Are Good For You — Asymmetric Bento Grid */}
-        <div className="mt-14 space-y-6">
+        <div className="mt-3 sm:mt-4 space-y-4">
           <div className="max-w-2xl">
             <p className="text-xs font-medium text-emerald-800 mb-2">
               Investor Advantage · Long-Term Edge
