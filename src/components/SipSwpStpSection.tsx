@@ -214,48 +214,77 @@ export function SipSwpStpSection({ onSimulatePlan }: SipSwpStpSectionProps) {
         </div>
 
         {/* Crisp Comparison Matrix Table (SIP vs SWP vs STP) */}
-        <div className="space-y-5">
+        <div className="rounded-2xl border border-emerald-200/80 bg-gradient-to-br from-emerald-50/65 via-amber-50/40 to-blue-50/65 p-4 sm:p-6 space-y-5 shadow-sm">
           <div>
-            <p className="text-xs font-medium text-slate-500 mb-1.5">
+            <p className="text-xs font-bold text-emerald-800 mb-1.5">
               Side-by-Side Comparison Matrix
             </p>
-            <h3 className="font-display text-2xl sm:text-3xl font-semibold text-slate-950">
-              SIP vs SWP vs STP at a Glance
+            <h3 className="font-display text-2xl sm:text-3xl font-bold text-emerald-950">
+              <span className="text-emerald-800">SIP</span>{' '}
+              <span className="text-slate-500">vs</span>{' '}
+              <span className="text-amber-700">SWP</span>{' '}
+              <span className="text-slate-500">vs</span>{' '}
+              <span className="text-blue-800">STP</span>{' '}
+              <span className="bg-gradient-to-r from-emerald-900 via-emerald-700 to-amber-700 bg-clip-text text-transparent">
+                at a Glance
+              </span>
             </h3>
           </div>
 
-          <div className="overflow-x-auto border border-slate-200 rounded-2xl bg-white">
+          <div className="overflow-x-auto border border-slate-200/90 rounded-2xl bg-white shadow-xs">
             <table className="w-full text-left border-collapse min-w-[700px]">
               <thead>
-                <tr className="border-b border-slate-200 bg-slate-50">
-                  <th className="py-4 px-5 text-xs font-semibold text-slate-600 w-1/4">
+                <tr className="border-b border-slate-200">
+                  <th className="py-4 px-5 text-xs font-bold text-slate-800 bg-slate-100/90 w-1/4">
                     Parameter
                   </th>
-                  <th className="py-4 px-5 text-xs font-semibold text-emerald-900 w-1/4">
+                  <th className="py-4 px-5 text-xs font-bold text-emerald-950 bg-emerald-100/75 border-l border-emerald-200/70 w-1/4">
                     01. SIP (Invest)
                   </th>
-                  <th className="py-4 px-5 text-xs font-semibold text-amber-900 w-1/4">
+                  <th className="py-4 px-5 text-xs font-bold text-amber-950 bg-amber-100/75 border-l border-amber-200/70 w-1/4">
                     02. SWP (Withdraw)
                   </th>
-                  <th className="py-4 px-5 text-xs font-semibold text-blue-900 w-1/4">
+                  <th className="py-4 px-5 text-xs font-bold text-blue-950 bg-blue-100/75 border-l border-blue-200/70 w-1/4">
                     03. STP (Transfer)
                   </th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-200 text-sm">
+              <tbody className="divide-y divide-slate-200/80 text-sm">
                 {COMPARISON_ROWS.map((row, idx) => (
                   <tr
                     key={row.feature}
                     onMouseEnter={() => setHighlightedRow(idx)}
                     onMouseLeave={() => setHighlightedRow(null)}
-                    className={`transition-colors duration-150 ${
-                      highlightedRow === idx ? 'bg-slate-50/90' : 'bg-white'
-                    }`}
+                    className="transition-colors duration-150"
                   >
-                    <td className="py-4 px-5 font-semibold text-slate-900">{row.feature}</td>
-                    <td className="py-4 px-5 text-slate-700 tabular-nums">{row.sip}</td>
-                    <td className="py-4 px-5 text-slate-700 tabular-nums">{row.swp}</td>
-                    <td className="py-4 px-5 text-slate-700 tabular-nums">{row.stp}</td>
+                    <td
+                      className={`py-4 px-5 font-bold text-slate-900 transition-colors ${
+                        highlightedRow === idx ? 'bg-slate-100/90' : 'bg-slate-50/75'
+                      }`}
+                    >
+                      {row.feature}
+                    </td>
+                    <td
+                      className={`py-4 px-5 font-medium text-emerald-950 tabular-nums border-l border-emerald-100/90 transition-colors ${
+                        highlightedRow === idx ? 'bg-emerald-100/55' : 'bg-emerald-50/45'
+                      }`}
+                    >
+                      {row.sip}
+                    </td>
+                    <td
+                      className={`py-4 px-5 font-medium text-amber-950 tabular-nums border-l border-amber-100/90 transition-colors ${
+                        highlightedRow === idx ? 'bg-amber-100/55' : 'bg-amber-50/45'
+                      }`}
+                    >
+                      {row.swp}
+                    </td>
+                    <td
+                      className={`py-4 px-5 font-medium text-blue-950 tabular-nums border-l border-blue-100/90 transition-colors ${
+                        highlightedRow === idx ? 'bg-blue-100/55' : 'bg-blue-50/45'
+                      }`}
+                    >
+                      {row.stp}
+                    </td>
                   </tr>
                 ))}
               </tbody>
